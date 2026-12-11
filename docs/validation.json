@@ -5,7 +5,7 @@
   "unitTests": 123,
   "unitFailures": 0,
   "matrixGenerationCases": 315,
-  "browserTests": 19,
+  "browserTests": 24,
   "browserFailures": 0,
   "widths": [
     320,
@@ -33,5 +33,6 @@
   "phoneHardwareTested": false,
   "vercelDeployed": true,
   "motionTests": 2,
-  "publicUrl": "https://pickleball-random.vercel.app/"
+  "publicUrl": "https://pickleball-random.vercel.app/",
+  "tapSwapTests": 5
 }

@@ -12,7 +12,7 @@ async function navigate(page: Page, label: string) {
   await page.getByRole("button", { name: label, exact: true }).click();
 }
 async function seeded(page: Page) {
-  await page.addInitScript(({ key, value }) => localStorage.setItem(key, value), { key: STORAGE_KEY, value: JSON.stringify({ version: 1, current: fixture, history: [{ ...fixture, id: "history" }] }) });
+  await page.addInitScript(({ key, value }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, value); }, { key: STORAGE_KEY, value: JSON.stringify({ version: 1, current: fixture, history: [{ ...fixture, id: "history" }] }) });
   await page.goto("/"); await expect(page.getByRole("heading", { name: "今日の試合をつくる" })).toBeVisible();
 }
 async function noOverflow(page: Page) {
@@ -206,4 +206,66 @@ test("動きを減らす設定とIntersectionObserver非対応でも全内容が
   await expect(page.locator(".round-card")).toHaveCount(30);
   await expect(page.locator(".round-card").last()).toHaveCSS("opacity", "1");
   await expect(page.locator("[data-reveal=pending]")).toHaveCount(0);
+});
+
+test.describe("名前をタップして入れ替え", () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
+  const state = (page: Page): Promise<Session> => page.evaluate(key => JSON.parse(localStorage.getItem(key)!).current, STORAGE_KEY);
+
+  for (const width of [320, 390]) test(`${width}pxで出場者と休憩者をタップ交換し、取消・集計・再読み込みを確認`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 }); await seeded(page); await navigate(page, "MATCH SCHEDULE 組み合わせ表");
+    const before = await state(page), round = page.locator(".round-card").first();
+    const a = before.rounds[0].courts[0].a[0], b = before.rounds[0].resting[0];
+    const playing = round.locator(`button[data-player-id="${a}"]`), resting = round.locator(`button[data-player-id="${b}"]`);
+    await playing.tap(); await expect(playing).toHaveAttribute("aria-pressed", "true");
+    await expect(round.locator(".tap-selection")).toContainText("入れ替える相手をタップ");
+    expect((await state(page)).rounds).toEqual(before.rounds); await noOverflow(page);
+    await round.screenshot({ path: `test-results/screenshots/${width}-tap-selection.png` });
+    await resting.tap(); await expect(page.getByRole("dialog")).toContainText("ROUND 01");
+    await expect(page.getByRole("dialog")).toContainText("変更後の警告");
+    expect(await page.getByRole("dialog").evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+    expect((await state(page)).rounds).toEqual(before.rounds);
+    await page.getByRole("button", { name: "キャンセル", exact: true }).tap();
+    await expect(round.locator('[aria-pressed="true"]')).toHaveCount(0); expect((await state(page)).rounds).toEqual(before.rounds);
+    await playing.tap(); await resting.tap(); await page.getByRole("button", { name: "確認して実行", exact: true }).tap();
+    const after = await state(page);
+    expect(after.rounds[0].courts[0].a[0]).toBe(b); expect(after.rounds[0].resting).toContain(a);
+    expect(after.rounds.slice(1)).toEqual(before.rounds.slice(1));
+    const priorReport = verify(before.rounds, before.players), nextReport = verify(after.rounds, after.players);
+    expect(nextReport.hardCount).toBe(0); expect(nextReport.stats[a].plays).toBe(priorReport.stats[a].plays - 1); expect(nextReport.stats[b].plays).toBe(priorReport.stats[b].plays + 1);
+    await expect(round.locator('.rest button').filter({ hasText: before.players.find(p => p.id === a)!.number }).first()).toBeVisible();
+    await expect(round.locator('[aria-pressed="true"]')).toHaveCount(0);
+    expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).history[0].rounds, STORAGE_KEY)).toEqual(before.rounds);
+    await page.reload(); await navigate(page, "MATCH SCHEDULE 組み合わせ表"); expect((await state(page)).rounds).toEqual(after.rounds);
+  });
+
+  test("同じ人の再タップと解除ボタンで取消でき、別ラウンドとは交換しない", async ({ page }) => {
+    await seeded(page); await navigate(page, "MATCH SCHEDULE 組み合わせ表"); const before = await state(page);
+    const firstRound = page.locator(".round-card").nth(0), nextRound = page.locator(".round-card").nth(1);
+    const a = firstRound.locator(".participant-button").first(), b = nextRound.locator(".participant-button").first();
+    await a.tap(); await a.tap(); await expect(firstRound.locator(".tap-selection")).toHaveCount(0);
+    await a.tap(); await firstRound.getByRole("button", { name: "選択を解除", exact: true }).tap(); await expect(a).toHaveAttribute("aria-pressed", "false");
+    await a.tap(); await b.tap(); await expect(a).toHaveAttribute("aria-pressed", "false"); await expect(b).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("dialog")).toHaveCount(0); expect((await state(page)).rounds).toEqual(before.rounds);
+    await page.getByRole("combobox", { name: "表示ラウンド", exact: true }).selectOption("1"); await expect(b).toHaveAttribute("aria-pressed", "false");
+  });
+
+  test("別コートの出場者同士もタップで交換できる", async ({ page }) => {
+    await seeded(page); await navigate(page, "MATCH SCHEDULE 組み合わせ表"); const before = await state(page);
+    const a = before.rounds[0].courts[0].a[0], b = before.rounds[0].courts[1].b[1], round = page.locator(".round-card").first();
+    await round.locator(`button[data-player-id="${a}"]`).tap(); await round.locator(`button[data-player-id="${b}"]`).tap(); await page.getByRole("button", { name: "確認して実行", exact: true }).tap();
+    const after = await state(page); expect(after.rounds[0].courts[0].a[0]).toBe(b); expect(after.rounds[0].courts[1].b[1]).toBe(a); expect(after.rounds[0].resting).toEqual(before.rounds[0].resting);
+    const checked = verify(after.rounds, after.players); expect(checked.hardCount).toBe(0);
+    expect(checked.stats[a].plays).toBe(verify(before.rounds, before.players).stats[a].plays);
+  });
+
+  test("開始すると選択を解除し、進行中と終了済みのタップ交換を保護する", async ({ page }) => {
+    await seeded(page); await navigate(page, "MATCH SCHEDULE 組み合わせ表"); const before = await state(page), round = page.locator(".round-card").first();
+    await round.locator(".participant-button").first().tap(); await page.getByRole("button", { name: "このラウンドを開始", exact: true }).tap();
+    await expect(round.locator(".tap-selection")).toHaveCount(0);
+    for (const button of await round.locator(".participant-button").all()) await expect(button).toBeDisabled();
+    await page.getByRole("button", { name: "完了して次へ", exact: true }).tap(); await page.getByRole("button", { name: "確認して実行", exact: true }).tap();
+    expect((await state(page)).rounds[0]).toEqual(before.rounds[0]);
+    await expect(round.locator(".participant-button").first()).toBeDisabled(); await expect(page.locator(".round-card").nth(1).locator(".participant-button").first()).toBeEnabled();
+  });
 });

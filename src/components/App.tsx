@@ -7,6 +7,7 @@ import { readData, STORAGE_KEY, writeData } from "../lib/storage";
 import type { Request, Result } from "../lib/generate";
 import PrintView from "./PrintView";
 import { useMotion } from "./useMotion";
+import ParticipantButton from "./ParticipantButton";
 
 type View = "settings" | "players" | "schedule" | "statistics" | "history";
 type Draft = Omit<Player, "from" | "through"> & { from: string; through: string };
@@ -40,6 +41,7 @@ export default function App() {
   const [dialog, setDialog] = useState<{ title: string; message: ReactNode } | null>(null);
   const resolveDialog = useRef<((yes: boolean) => void) | null>(null);
   const [editRound, setEditRound] = useState<number | null>(null), [first, setFirst] = useState(""), [second, setSecond] = useState(""), [swapMode, setSwapMode] = useState("player");
+  const [tapSelection, setTapSelection] = useState<{ roundIndex: number; id: string } | null>(null);
   const [issueFilter, setIssueFilter] = useState("all");
   function syncDraft(s: Session) { setCount(String(s.players.length)); setCourts(String(s.settings.courts)); setRounds(String(s.settings.rounds)); setRoster(drafts(s.players)); }
   useEffect(() => {
@@ -60,9 +62,9 @@ export default function App() {
   const protectedCount = session ? session.completed + (session.started ? 1 : 0) : 0;
   function confirm(title: string, message: ReactNode) { return new Promise<boolean>(resolve => { resolveDialog.current = resolve; setDialog({ title, message }); }); }
   function closeDialog(yes: boolean) { setDialog(null); resolveDialog.current?.(yes); resolveDialog.current = null; }
-  function commit(s: Session) { setSession({ ...s, savedAt: new Date().toISOString() }); }
+  function commit(s: Session) { setTapSelection(null); setSession({ ...s, savedAt: new Date().toISOString() }); }
   function snapshot(s: Session) { setHistory(h => [{ ...structuredClone(s), id: crypto.randomUUID(), savedAt: new Date().toISOString() }, ...h].slice(0, 20)); }
-  function changeView(id: View) { setView(id); setNavOpen(false); setError(""); }
+  function changeView(id: View) { setTapSelection(null); setView(id); setNavOpen(false); setError(""); }
   async function run(ps: Player[], settings: Settings) {
     if (!session || busy) return;
     setError(""); setNotice("");
@@ -141,34 +143,46 @@ export default function App() {
     if (!await confirm("参加者を変更しますか？", referenced ? "この参加者には履歴があります。履歴を残して、未実施ラウンドを欠席にします。「参加者設定を反映」で確定します。" : "参加者一覧から削除します。「参加者設定を反映」で確定します。")) return;
     setRoster(ps => referenced ? ps.map(p => p.id === id ? { ...p, absent: true } : p) : ps.filter(p => p.id !== id));
   }
-  async function manualSwap() {
-    if (!session || editRound === null || editRound < protectedCount) return;
+  function tapPlayer(roundIndex: number, id: string) {
+    if (!session || busy || dialog || roundIndex < protectedCount || !session.rounds[roundIndex]?.eligible.includes(id)) return;
+    setError("");
+    setEditRound(null);
+    if (!tapSelection || tapSelection.roundIndex !== roundIndex) { setTapSelection({ roundIndex, id }); return; }
+    if (tapSelection.id === id) { setTapSelection(null); return; }
+    void manualSwap({ index: roundIndex, firstId: tapSelection.id, secondId: id });
+  }
+  async function manualSwap(tapped?: { index: number; firstId: string; secondId: string }) {
+    const index = tapped?.index ?? editRound;
+    const firstValue = tapped?.firstId ?? first, secondValue = tapped?.secondId ?? second;
+    const mode = tapped ? "player" : swapMode;
+    if (!session || index === null || index < protectedCount || busy || dialog) return;
     try {
-      let nextRound = session.rounds[editRound];
-      if (first === second || !first || !second) throw new Error("異なる2つの入れ替え対象を選択してください。");
-      if (swapMode === "player") nextRound = swap(nextRound, first, second);
+      let nextRound = session.rounds[index];
+      if (firstValue === secondValue || !firstValue || !secondValue) throw new Error("異なる2つの入れ替え対象を選択してください。");
+      if (mode === "player") nextRound = swap(nextRound, firstValue, secondValue);
       else {
-        const getIds = (value: string) => { const [ci, side] = value.split(":"); const c = nextRound.courts[Number(ci)]; return swapMode === "court" ? [...c.a, ...c.b] : side === "a" ? c.a : c.b; };
-        const a = getIds(first), b = getIds(second);
+        const getIds = (value: string) => { const [ci, side] = value.split(":"); const c = nextRound.courts[Number(ci)]; return mode === "court" ? [...c.a, ...c.b] : side === "a" ? c.a : c.b; };
+        const a = getIds(firstValue), b = getIds(secondValue);
         for (let i = 0; i < a.length; i++) nextRound = swap(nextRound, a[i], b[i]);
       }
-      const nextRounds = session.rounds.map((r, i) => i === editRound ? nextRound : r), checked = verify(nextRounds, session.players, protectedCount);
+      const nextRounds = session.rounds.map((r, i) => i === index ? nextRound : r), checked = verify(nextRounds, session.players, protectedCount);
       if (checked.hardCount) throw new Error("参加者の重複などの必須制約違反があります。変更は確定できません。");
       const warnings = checked.issues.filter(i => i.kind !== "hard");
       const describe = (value: string) => {
-        if (swapMode === "player") return name(value);
-        const [ci, side] = value.split(":"), c = session.rounds[editRound].courts[Number(ci)];
-        return swapMode === "court" ? `COURT ${c.number}：${[...c.a, ...c.b].map(name).join("・")}` : `COURT ${c.number} ${side.toUpperCase()}：${(side === "a" ? c.a : c.b).map(name).join("・")}`;
+        if (mode === "player") return name(value);
+        const [ci, side] = value.split(":"), c = session.rounds[index].courts[Number(ci)];
+        return mode === "court" ? `COURT ${c.number}：${[...c.a, ...c.b].map(name).join("・")}` : `COURT ${c.number} ${side.toUpperCase()}：${(side === "a" ? c.a : c.b).map(name).join("・")}`;
       };
-      if (!await confirm("手動変更を確定しますか？", <><p>ROUND {pad(editRound + 1)}の変更と集計を更新します。</p><p>入れ替え元：{describe(first)}<br />入れ替え先：{describe(second)}</p>{warnings.length > 0 ? <><p>変更後の警告（表全体）：連続休憩 {checked.consecutiveRests}回 / ペア重複 {checked.pairRepeats}回 / 対戦相手重複 {checked.opponentRepeats}回 / 同条件の出場回数差 {checked.cohortRange}回</p><ul>{warnings.slice(0, 8).map((i, n) => <li key={n}>{i.ids.map(name).join("・")}：{i.message}</li>)}</ul><p>すべての警告は集計画面で確認できます。</p></> : <p>変更後の表に警告はありません。</p>}</>)) return;
+      if (!await confirm("手動変更を確定しますか？", <><p>ROUND {pad(index + 1)}の変更と集計を更新します。</p><p>入れ替え元：{describe(firstValue)}<br />入れ替え先：{describe(secondValue)}</p>{warnings.length > 0 ? <><p>変更後の警告（表全体）：連続休憩 {checked.consecutiveRests}回 / ペア重複 {checked.pairRepeats}回 / 対戦相手重複 {checked.opponentRepeats}回 / 同条件の出場回数差 {checked.cohortRange}回</p><ul>{warnings.slice(0, 8).map((i, n) => <li key={n}>{i.ids.map(name).join("・")}：{i.message}</li>)}</ul><p>すべての警告は集計画面で確認できます。</p></> : <p>変更後の表に警告はありません。</p>}</>)) return;
       snapshot(session); commit({ ...session, rounds: nextRounds }); setEditRound(null); setNotice("手動変更を保存し、すべての集計を更新しました。");
     } catch (cause) { setError((cause as Error).message); }
+    finally { if (tapped) setTapSelection(null); }
   }
   async function resetAll() {
     if (!await confirm("すべてのデータをリセットしますか？", "このアプリの現在の設定・乱数表・保存履歴をこのブラウザから削除します。必要な場合は先にJSONを書き出してください。")) return;
     try { localStorage.removeItem(STORAGE_KEY); setStorageEnabled(true); setStorageError(""); }
     catch { setStorageError("ブラウザの保存領域にアクセスできません。ブラウザの設定からサイトデータを削除してください。"); }
-    const s = initial(); setSession(s); syncDraft(s); setHistory([]); setView("settings"); setError(""); setNotice("データをリセットしました。");
+    const s = initial(); setTapSelection(null); setSession(s); syncDraft(s); setHistory([]); setView("settings"); setError(""); setNotice("データをリセットしました。");
   }
   function exportJson() {
     const url = URL.createObjectURL(new Blob([JSON.stringify({ version: 1, current: session, history }, null, 2)], { type: "application/json" }));
@@ -196,7 +210,7 @@ export default function App() {
 
         {view === "schedule" && <section className="content-section"><Heading en="MATCH SCHEDULE" ja="コートで、会いましょう。"><div className="actions"><button disabled={busy || !session.rounds.length} onClick={() => window.print()}>PDF・印刷</button><button disabled={busy || protectedCount >= session.settings.rounds} onClick={() => void run(session.players, session.settings)}>未実施分を再生成</button></div></Heading>{!currentRound ? <div className="empty"><p>まだ組み合わせ表がありません。</p><button className="primary" onClick={() => changeView("settings")}>試合設定へ</button></div> : <>
           <div className="round-control"><div><p className="eyebrow">{session.current < session.completed ? "COMPLETED" : session.started && session.current === session.completed ? "NOW PLAYING" : "UPCOMING"}</p><p className="current-round">ROUND <strong>{pad(session.current + 1)}</strong><span>/ {pad(session.rounds.length)}</span></p><p className="hint">次のラウンド：{session.current + 1 < session.rounds.length ? `ROUND ${pad(session.current + 2)}` : "最終ラウンドです"} / 終了 {session.completed}ラウンド</p></div><div className="round-buttons"><div className="actions"><button disabled={busy || session.current === 0} onClick={() => commit({ ...session, current: session.current - 1 })}>前へ</button><label className="field jump"><span className="sr-only">表示ラウンド</span><select aria-label="表示ラウンド" disabled={busy} value={session.current} onChange={e => commit({ ...session, current: Number(e.target.value) })}>{session.rounds.map(r => <option key={r.number} value={r.number - 1}>ROUND {pad(r.number)}</option>)}</select></label><button disabled={busy || session.current === session.rounds.length - 1} onClick={() => commit({ ...session, current: session.current + 1 })}>次へ</button></div><div className="actions">{session.completed < session.rounds.length && (session.current !== session.completed ? <button disabled={busy} onClick={() => commit({ ...session, current: session.completed })}>進行ラウンドへ</button> : !session.started ? <button className="primary" disabled={busy} onClick={() => commit({ ...session, started: true })}>このラウンドを開始</button> : <button className="primary" disabled={busy} onClick={async () => { if (await confirm("ラウンドを完了しますか？", `ROUND ${pad(session.completed + 1)}を終了済みとして保護します。`)) commit({ ...session, completed: session.completed + 1, current: Math.min(session.completed + 1, session.rounds.length - 1), started: false }); }}>完了して次へ</button>)}</div></div></div>
-          <div className="schedule-list">{session.rounds.map((r, index) => <article key={r.number} id={`round-${r.number}`} className={`round-card ${session.current === index ? "is-current" : ""} ${index < session.completed ? "is-completed" : ""}`}><div className="round-title"><h3>ROUND {pad(r.number)}</h3><span>{index < session.completed ? "終了済み" : index === session.completed && session.started ? "進行中・保護" : session.current === index ? "表示中" : index === session.current + 1 ? "次のラウンド" : "未実施"}</span><button disabled={busy || index < protectedCount} onClick={() => { setEditRound(editRound === index ? null : index); setFirst(""); setSecond(""); setSwapMode("player"); }}>組み合わせを編集</button></div><div className="courts">{r.courts.map(c => <div className="court" key={c.number}><p className="court-label">COURT {pad(c.number)}</p><div className="match"><div className="team">{c.a.map(id => <span className="player-chip" key={id}>{name(id)}</span>)}</div><span className="vs">VS</span><div className="team">{c.b.map(id => <span className="player-chip" key={id}>{name(id)}</span>)}</div></div></div>)}</div><div className="rest"><span>REST<small>休憩</small></span><div>{r.resting.length ? r.resting.map(id => <span className="rest-player" key={id}>{name(id)}</span>) : <span>休憩なし</span>}</div></div>
+          <p className="hint" id="tap-swap-help">出場者・休憩者の名前を2人タップすると、同じラウンド内で入れ替えられます。終了・進行中のラウンドは変更できません。</p><div className="schedule-list">{session.rounds.map((r, index) => <article key={r.number} id={`round-${r.number}`} className={`round-card ${session.current === index ? "is-current" : ""} ${index < session.completed ? "is-completed" : ""}`}><div className="round-title"><h3>ROUND {pad(r.number)}</h3><span>{index < session.completed ? "終了済み" : index === session.completed && session.started ? "進行中・保護" : session.current === index ? "表示中" : index === session.current + 1 ? "次のラウンド" : "未実施"}</span><button disabled={busy || index < protectedCount} onClick={() => { setTapSelection(null); setEditRound(editRound === index ? null : index); setFirst(""); setSecond(""); setSwapMode("player"); }}>組み合わせを編集</button></div>{tapSelection?.roundIndex === index && <div className="tap-selection" role="status"><p>選択中：<strong>{name(tapSelection.id)}</strong><span>入れ替える相手をタップしてください。同じ人をもう一度タップすると解除できます。</span></p><button type="button" onClick={() => setTapSelection(null)}>選択を解除</button></div>}<div className="courts">{r.courts.map(c => <div className="court" key={c.number}><p className="court-label">COURT {pad(c.number)}</p><div className="match"><div className="team">{c.a.map(id => <ParticipantButton key={id} id={id} name={name(id)} location={`ROUND ${pad(r.number)}、COURT ${pad(c.number)}、チームA`} selected={tapSelection?.roundIndex === index && tapSelection.id === id} disabled={busy || index < protectedCount} onSelect={() => tapPlayer(index, id)} />)}</div><span className="vs">VS</span><div className="team">{c.b.map(id => <ParticipantButton key={id} id={id} name={name(id)} location={`ROUND ${pad(r.number)}、COURT ${pad(c.number)}、チームB`} selected={tapSelection?.roundIndex === index && tapSelection.id === id} disabled={busy || index < protectedCount} onSelect={() => tapPlayer(index, id)} />)}</div></div></div>)}</div><div className="rest"><span>REST<small>休憩</small></span><div>{r.resting.length ? r.resting.map(id => <ParticipantButton key={id} id={id} name={name(id)} location={`ROUND ${pad(r.number)}、休憩`} selected={tapSelection?.roundIndex === index && tapSelection.id === id} disabled={busy || index < protectedCount} resting onSelect={() => tapPlayer(index, id)} />) : <span>休憩なし</span>}</div></div>
             {editRound === index && <div className="swap-editor"><h4>ROUND {pad(r.number)}を入れ替える</h4><fieldset disabled={busy}><label className="field"><span>入れ替え単位</span><select value={swapMode} onChange={e => { setSwapMode(e.target.value); setFirst(""); setSecond(""); }}><option value="player">参加者（出場・休憩間も可）</option><option value="pair">ペア</option><option value="court">コート全体</option></select></label><div className="swap-fields">{[first, second].map((v, i) => <label className="field" key={i}><span>{i === 0 ? "入れ替え元" : "入れ替え先"}</span><select value={v} onChange={e => i === 0 ? setFirst(e.target.value) : setSecond(e.target.value)}><option value="">選択してください</option>{swapMode === "player" ? r.eligible.map(id => <option key={id} value={id}>{name(id)}{r.resting.includes(id) ? "（休憩）" : ""}</option>) : r.courts.flatMap((c, ci) => swapMode === "court" ? [<option key={ci} value={`${ci}:court`}>COURT {pad(c.number)}</option>] : [<option key={`${ci}:a`} value={`${ci}:a`}>COURT {c.number} A：{c.a.map(name).join("・")}</option>, <option key={`${ci}:b`} value={`${ci}:b`}>COURT {c.number} B：{c.b.map(name).join("・")}</option>])}</select></label>)}</div><div className="actions"><button className="primary" onClick={() => void manualSwap()}>変更を確認</button><button onClick={() => setEditRound(null)}>閉じる</button></div></fieldset></div>}
           </article>)}</div>
         </>}</section>}
