@@ -19,6 +19,11 @@ export function integer(value: string, title: string, min: number, max: number):
 export function makePlayers(count: number): Player[] {
   return Array.from({ length: count }, (_, i) => ({ id: crypto.randomUUID(), number: String(i + 1), name: "", from: 1, through: 30, absent: false }));
 }
+export function nextPlayerNumber(players: { number: string }[]): string {
+  const used = new Set(players.filter(p => /^\d+$/.test(p.number)).map(p => Number(p.number)));
+  for (let n = 1; n <= 9999; n++) if (!used.has(n)) return String(n);
+  throw new Error("使用できる参加者番号がありません。1〜9999の番号を整理してください。");
+}
 export function swap(round: Round, first: string, second: string): Round {
   if (!round.eligible.includes(first) || !round.eligible.includes(second)) throw new Error("このラウンドに参加可能な2人を選択してください。");
   const replace = (id: string) => id === first ? second : id === second ? first : id;

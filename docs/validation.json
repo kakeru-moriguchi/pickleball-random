@@ -2,10 +2,10 @@
   "date": "2026-12-11",
   "sourceCommit": "99fe37c05ca4f8a96cf69da01031802b72b0e1e3",
   "originalRepositoryUnchanged": true,
-  "unitTests": 123,
+  "unitTests": 127,
   "unitFailures": 0,
   "matrixGenerationCases": 315,
-  "browserTests": 24,
+  "browserTests": 32,
   "browserFailures": 0,
   "widths": [
     320,
@@ -34,5 +34,9 @@
   "vercelDeployed": true,
   "motionTests": 2,
   "publicUrl": "https://pickleball-random.vercel.app/",
-  "tapSwapTests": 5
+  "tapSwapTests": 5,
+  "storageRegressionTests": 8,
+  "storageWarningLayoutWidth": 320,
+  "storageConcurrency": "Web Locks with raw-data comparison; pause and explicit reload on conflict",
+  "unsupportedWebLocks": "autosave disabled with warning; in-memory editing and JSON export available"
 }
