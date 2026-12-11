@@ -61,7 +61,7 @@ export function useSessionStore(createInitial: () => Session) {
   // Each handler is bound to the loaded document epoch. Even a worker or dialog
   // started before a reload cannot replace the newly loaded session.
   const epoch = snapshot?.epoch;
-  const update = async (change: (data: SavedData) => SavedData, options?: { reset?: boolean }): Promise<boolean> => {
+  const update = async (change: (data: SavedData) => SavedData | null, options?: { reset?: boolean }): Promise<boolean> => {
     const apply = async () => {
       const base = current.current;
       if (!alive.current || !base || epoch !== base.epoch || blocked.current) return false;
@@ -71,6 +71,7 @@ export function useSessionStore(createInitial: () => Session) {
         if (localStorage.getItem(STORAGE_KEY) !== base.raw) { markConflict(); return false; }
       } catch { comparable = false; setStorageError("保存領域を読み取れないため自動保存を停止しています。画面の表はJSONで退避できます。"); }
       const data = change(base.data);
+      if (!data) return false;
       let raw = base.raw;
       let token = base.token;
       const canPersist = base.canPersist || !!options?.reset;

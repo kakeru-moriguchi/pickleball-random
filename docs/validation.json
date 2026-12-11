@@ -5,7 +5,7 @@
   "unitTests": 136,
   "unitFailures": 0,
   "matrixGenerationCases": 315,
-  "browserTests": 73,
+  "browserTests": 83,
   "browserFailures": 0,
   "widths": [
     320,
@@ -50,5 +50,7 @@
   "currentMatchPreviewViews": ["local", "shared"],
   "currentMatchPreviewBehavior": "Previous, next, round selection and completion update the preview; full schedule stays intact",
   "concurrentSaveRepeatedPasses": 30,
-  "indexedDBContains": "revision token and SHA-256 digests only; no session data"
+  "indexedDBContains": "revision token and SHA-256 digests only; no session data",
+  "progressRegressionTests": 10,
+  "sameTabProgressUpdates": "functional updates against latest locked session; stale whole-session replacements rejected"
 }
