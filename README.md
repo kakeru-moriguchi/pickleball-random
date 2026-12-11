@@ -2,6 +2,8 @@
 
 **PICKLEBALL RANDOM MATCH — ダブルス乱数表メーカー**
 
+[公開アプリを開く](https://pickleball-random.vercel.app/)
+
 ログイン不要のピックルボール専用乱数表アプリ。Next.js / React / TypeScript の静的サイトです。生成・進行・集計はブラウザ内、保存は localStorage で完結します。環境変数、API、外部データベースは不要です。
 
 ## はじめる
@@ -45,6 +47,8 @@ npm run dev
 詳しい設計・制約・検証結果は [開発・検証報告](docs/IMPLEMENTATION.md) と [実測データ](docs/benchmarks.json) を参照してください。
 
 画面例：[スマートフォン](docs/screenshots/mobile.png) / [デスクトップ](docs/screenshots/desktop.png)。
+
+見出し・スクロール表示・虹色の光・メニューに控えめなモーションを追加しています。OS・ブラウザの「動きを減らす」設定では停止します。[モーションの仕様と検証](docs/MOTION.md)。
 
 ## 保存について
 
@@ -95,7 +99,7 @@ WindowsでChromeが標準以外の場所にある場合は `playwright.config.ts
 5. 環境変数とデータベースの設定は不要です。**Deploy** を実行します。
 6. 発行されたURLで30ラウンドの生成、再読み込みによる復元、印刷を確認してください。
 
-本アプリは `output: "export"` の静的出力です。Vercel Functions、外部フォント、認証、外部APIを使用しません。Vercel上への実デプロイは開発作業には含めていません。
+本アプリは `output: "export"` の静的出力です。Vercel Functions、外部フォント、認証、外部APIを使用しません。現在は上記の公開URLから利用できます。
 
 参考：[VercelのNext.jsドキュメント](https://vercel.com/docs/frameworks/full-stack/nextjs)、[Next.jsの静的出力](https://nextjs.org/docs/app/guides/static-exports)。
 

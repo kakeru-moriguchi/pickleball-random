@@ -28,12 +28,16 @@ async function noOverflow(page: Page) {
 
 for (const width of [320, 360, 375, 390, 414, 768, 1024, 1440]) test(`${width}px 全5画面・長い名前・ダイアログのレイアウト`, async ({ page }) => {
   await page.setViewportSize({ width, height: 900 }); await seeded(page);
-  if (width === 390 || width === 1440) await page.screenshot({ path: `test-results/screenshots/${width}-home.png`, fullPage: true });
+  if (width === 390 || width === 1440) {
+    await expect(page.locator(".hero h1 > span").last()).toHaveCSS("opacity", "1");
+    await page.screenshot({ path: `test-results/screenshots/${width}-home.png`, fullPage: true });
+  }
   for (const [nav, view] of [["SETTINGS 試合設定", "settings"], ["PLAYERS 参加者", "players"], ["MATCH SCHEDULE 組み合わせ表", "schedule"], ["STATISTICS 出場回数・集計", "statistics"], ["HISTORY 保存履歴", "history"]]) {
     await navigate(page, nav); await noOverflow(page);
     if (view === "schedule") await expect(page.locator(".round-card")).toHaveCount(30);
     if (view === "statistics") { await page.locator(".player-stat").first().locator("summary").click(); await noOverflow(page); }
-    await page.locator(".content-section").scrollIntoViewIfNeeded();
+    await page.locator(".content-section .section-heading").first().scrollIntoViewIfNeeded();
+    await expect(page.locator(".content-section .section-heading").first()).toHaveCSS("opacity", "1");
     await page.screenshot({ path: `test-results/screenshots/${width}-${view}.png` });
   }
   await page.getByRole("button", { name: "すべてのデータをリセット", exact: true }).click();
@@ -170,4 +174,36 @@ test("A4印刷に30R・日本語名・集計を含み、画面UIを出力しな�
   await mkdir("test-results", { recursive: true });
   await page.pdf({ path: "test-results/schedule-a4.pdf", format: "A4", printBackground: true, preferCSSPageSize: true });
   await writeFile("test-results/print-text.txt", await page.locator(".print-view").innerText());
+});
+
+test("表示演出は有限で完了し、画面外の操作にもキーボードですぐ到達できる", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 }); await seeded(page);
+  await expect.poll(() => page.evaluate(() => document.getAnimations().some(a => a.playState === "running"))).toBe(true);
+  expect(await page.evaluate(() => document.getAnimations().some(a => a.effect?.getTiming().iterations === Infinity))).toBe(false);
+  await expect(page.locator(".hero h1 > span").last()).toHaveCSS("opacity", "1");
+  await expect(page.locator(".court-mark")).toBeVisible();
+  await expect(page.locator(".court-mark")).toHaveCSS("opacity", "1");
+  expect(await page.locator(".court-mark").evaluate(el => { const r = el.getBoundingClientRect(); return r.width >= 20 && r.height >= 20; })).toBe(true);
+  await navigate(page, "MATCH SCHEDULE 組み合わせ表");
+  const last = page.locator(".round-card").last(), edit = last.getByRole("button", { name: "組み合わせを編集" });
+  await edit.focus(); await expect(edit).toBeFocused(); await expect(last).toHaveCSS("opacity", "1");
+  await expect(last).toHaveCSS("transform", "none");
+  await expect(page.locator(".round-card")).toHaveCount(30);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator("[data-reveal=pending]")).toHaveCount(0);
+  expect(await page.evaluate(() => document.getAnimations().filter(a => a.playState === "running").length)).toBe(0);
+  await noOverflow(page);
+});
+
+test("動きを減らす設定とIntersectionObserver非対応でも全内容が見える", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" }); await seeded(page);
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  await expect(page.getByRole("button", { name: "設定を反映して再生成" })).toBeVisible();
+  await expect(page.locator("[data-reveal=pending]")).toHaveCount(0);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => { Object.defineProperty(window, "IntersectionObserver", { value: undefined }); });
+  await page.reload(); await navigate(page, "MATCH SCHEDULE 組み合わせ表");
+  await expect(page.locator(".round-card")).toHaveCount(30);
+  await expect(page.locator(".round-card").last()).toHaveCSS("opacity", "1");
+  await expect(page.locator("[data-reveal=pending]")).toHaveCount(0);
 });

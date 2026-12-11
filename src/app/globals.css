@@ -3,6 +3,7 @@
   --space-1: .5rem; --space-2: 1rem; --space-3: 1.5rem; --space-4: 2rem; --space-5: 3rem;
   --page: clamp(1rem, 5vw, 5rem); --content: 1280px;
   --spectrum: linear-gradient(90deg, #cb477b, #e98953 20%, #d9c35d 38%, #78b69c 54%, #719ecb 72%, #9476b2 90%);
+  --motion-ease: cubic-bezier(.22, 1, .36, 1);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -282,7 +283,40 @@ footer > span { font-size: .75rem; color: var(--muted); }
   .dialog .actions { flex-direction: column-reverse; }
   .dialog .actions button { width: 100%; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+/* Original motion inspired by the reference's fades and gradual entrances. */
+@keyframes pickle-reveal { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
+@keyframes pickle-court { from { opacity: 0; transform: translate3d(0, 22px, 0) rotate(17deg); } to { opacity: 1; transform: rotate(22deg); } }
+@keyframes pickle-light { from { background-position: 100% 50%; opacity: .08; } to { background-position: 0% 50%; opacity: .28; } }
+@keyframes pickle-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes pickle-menu { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes pickle-dialog { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes pickle-fade { from { opacity: 0; } to { opacity: 1; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-motion-intro] .spectrum { transform-origin: left; animation: pickle-line 950ms var(--motion-ease) both; }
+  [data-motion-intro] .hero:not(.compact) .eyebrow { animation: pickle-reveal 650ms var(--motion-ease) 60ms both; }
+  [data-motion-intro] .hero:not(.compact) h1 > span { animation: pickle-reveal 850ms var(--motion-ease) 120ms both; }
+  [data-motion-intro] .hero:not(.compact) h1 > span:last-child { animation-delay: 240ms; }
+  [data-motion-intro] .hero:not(.compact) .hero-caption { animation: pickle-reveal 750ms var(--motion-ease) 360ms both; }
+  [data-motion-intro] .court-mark { animation: pickle-court 1050ms var(--motion-ease) 120ms both; }
+  [data-motion-intro] .court-mark::before { background-size: 220% 100%; animation: pickle-light 1500ms var(--motion-ease) 160ms both; }
+  [data-reveal="pending"] { opacity: 0; transform: translate3d(0, 16px, 0); }
+  [data-reveal="visible"] { opacity: 1; transform: none; transition: opacity 560ms var(--motion-ease) var(--reveal-delay, 0ms), transform 560ms var(--motion-ease) var(--reveal-delay, 0ms); }
+  [data-reveal="instant"] { opacity: 1; transform: none; transition: none; }
+  .main-nav button::after { content: ""; position: absolute; height: 3px; bottom: -1px; left: 20%; width: 60%; background: var(--spectrum); transform: scaleX(0); transform-origin: left; transition: transform 300ms var(--motion-ease); }
+  .main-nav button[aria-current="page"]::after, .main-nav button:focus-visible::after { transform: scaleX(1); }
+  .dialog[open] { animation: pickle-dialog 200ms var(--motion-ease) both; }
+  .dialog[open]::backdrop { animation: pickle-fade 180ms ease both; }
+  @media (hover: hover) { .main-nav button:hover::after { transform: scaleX(1); } }
+  @media (max-width: 767px) {
+    .main-nav.is-open { animation: pickle-menu 240ms var(--motion-ease) both; }
+    .main-nav button::after { left: 0; width: 30%; height: 2px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
 @page { size: A4 portrait; margin: 12mm; }
 @media print {
   body { font-size: 9pt; color: black; background: white; }

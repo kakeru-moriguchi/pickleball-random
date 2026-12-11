@@ -6,6 +6,7 @@ import { verify, type Issue } from "../lib/verify";
 import { readData, STORAGE_KEY, writeData } from "../lib/storage";
 import type { Request, Result } from "../lib/generate";
 import PrintView from "./PrintView";
+import { useMotion } from "./useMotion";
 
 type View = "settings" | "players" | "schedule" | "statistics" | "history";
 type Draft = Omit<Player, "from" | "through"> & { from: string; through: string };
@@ -31,6 +32,7 @@ export default function App() {
   const [session, setSession] = useState<Session | null>(null), [history, setHistory] = useState<Session[]>([]);
   const [loaded, setLoaded] = useState(false), [storageEnabled, setStorageEnabled] = useState(false), [storageError, setStorageError] = useState("");
   const [view, setView] = useState<View>("settings"), [navOpen, setNavOpen] = useState(false);
+  const motionRef = useMotion(loaded, view);
   const [count, setCount] = useState("12"), [courts, setCourts] = useState("2"), [rounds, setRounds] = useState("10");
   const [roster, setRoster] = useState<Draft[]>([]), [error, setError] = useState(""), [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false), [progress, setProgress] = useState({ attempt: 0, total: 32 });
@@ -178,7 +180,7 @@ export default function App() {
   function issueText(issue: Issue) { return `${issue.round ? `ROUND ${pad(issue.round)} / ` : ""}${issue.ids.map(name).join("・")}：${issue.message}`; }
 
   return <>
-    <div className="screen-view">
+    <div className="screen-view" ref={motionRef}>
       <div className="spectrum" aria-hidden="true" />
       <header className="site-header"><button className="brand" onClick={() => changeView("settings")} aria-label="KAKERUN PICKLE 試合設定"><span>KAKERUN</span><span>PICKLE<span className="brand-dot">.</span></span></button><div className="header-note"><span>PICKLEBALL RANDOM MATCH</span><span>ダブルス乱数表メーカー</span></div><button className="menu-toggle" aria-expanded={navOpen} aria-controls="main-nav" onClick={() => setNavOpen(!navOpen)}>{navOpen ? "CLOSE" : "MENU"}<span aria-hidden="true">{navOpen ? "×" : "☰"}</span></button></header>
       <nav id="main-nav" className={navOpen ? "main-nav is-open" : "main-nav"} aria-label="メインメニュー">{menu.map(m => <button key={m.id} aria-current={view === m.id ? "page" : undefined} onClick={() => changeView(m.id)}><span>{m.en}</span><small>{m.ja}</small></button>)}</nav>
