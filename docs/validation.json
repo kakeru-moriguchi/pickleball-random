@@ -2,10 +2,10 @@
   "date": "2026-12-11",
   "sourceCommit": "99fe37c05ca4f8a96cf69da01031802b72b0e1e3",
   "originalRepositoryUnchanged": true,
-  "unitTests": 127,
+  "unitTests": 136,
   "unitFailures": 0,
   "matrixGenerationCases": 315,
-  "browserTests": 32,
+  "browserTests": 51,
   "browserFailures": 0,
   "widths": [
     320,
@@ -38,5 +38,12 @@
   "storageRegressionTests": 8,
   "storageWarningLayoutWidth": 320,
   "storageConcurrency": "Web Locks with raw-data comparison; pause and explicit reload on conflict",
-  "unsupportedWebLocks": "autosave disabled with warning; in-memory editing and JSON export available"
+  "unsupportedWebLocks": "autosave disabled with warning; in-memory editing and JSON export available",
+  "sharingUnitTests": 9,
+  "sharingBrowserTests": 19,
+  "sharingMaxVerified": "128 players / 16 courts / 30 rounds / 480 matches",
+  "sharingFormat": "versioned compact JSON + gzip + base64url in URL fragment",
+  "sharingLimits": { "urlCharacters": 24000, "decompressedBytes": 160000 },
+  "nativeShareOnPhoneTested": false,
+  "messagingAppsTested": false
 }

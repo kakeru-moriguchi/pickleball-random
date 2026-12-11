@@ -200,6 +200,33 @@ footer > span { font-size: .75rem; color: var(--muted); }
 .loading { padding-block: 4rem; }
 .wordmark { font-size: 1.5rem; letter-spacing: .15em; }
 .print-view { display: none; }
+.share-field { margin-top: 1.25rem; }
+.share-field textarea { width: 100%; min-width: 0; min-height: 104px; max-height: 180px; resize: vertical; padding: .75rem; border: 1px solid #aaa; border-radius: 0; font: inherit; font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; word-break: break-all; }
+.share-field textarea:focus-visible { outline: 3px solid #5575a1; outline-offset: 3px; }
+.shared-intro, .share-landing { padding-block: var(--space-5); }
+.shared-intro h1 { font-size: clamp(1.7rem, 4vw, 3rem); margin-block: 1rem; }
+.shared-intro > p:not(.eyebrow) { font-size: .875rem; }
+.share-landing { display: grid; gap: 1.5rem; }
+.share-landing button { justify-self: start; }
+.shared-nav { padding-block: 1.5rem 0; align-items: stretch; }
+.shared-nav button { flex: 1; min-width: 0; padding-inline: .75rem; }
+.shared-nav button span { font-size: .75rem; }
+.shared-nav button small { display: block; font-weight: 400; }
+.shared-nav button[aria-current="page"] { border-bottom: 3px solid transparent; border-image: var(--spectrum) 1; }
+.shared-roster { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; }
+.shared-roster article { min-width: 0; border-block: 1px solid var(--line); padding-block: 1rem; }
+.shared-roster p { font-size: .875rem; color: var(--muted); margin-top: .5rem; }
+@media (max-width: 767px) {
+  .shared-view .header-note { display: none; }
+  .shared-intro { padding-block: 2rem; }
+  .shared-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .shared-nav button { white-space: normal; padding-inline: .5rem; text-wrap: balance; }
+  .shared-nav button span { font-size: .625rem; }
+  .shared-nav button small { font-size: .6875rem; }
+  .shared-intro .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shared-intro .actions button { font-size: .8125rem; padding-inline: .5rem; }
+  .shared-intro .actions button:first-child { grid-column: 1 / -1; }
+}
 @media (max-width: 1100px) {
   .settings-layout { grid-template-columns: minmax(0, 1fr) 245px; gap: 2rem; }
   .player-row { grid-template-columns: minmax(0, 1fr); }
