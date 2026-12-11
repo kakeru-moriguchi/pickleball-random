@@ -1,0 +1,3152 @@
+[
+  {
+    "people": 4,
+    "courts": 1,
+    "rounds": 1,
+    "seed": 17,
+    "ms": 3,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 4,
+    "courts": 1,
+    "rounds": 1,
+    "seed": 103,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 4,
+    "courts": 1,
+    "rounds": 1,
+    "seed": 999,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 4,
+    "courts": 1,
+    "rounds": 5,
+    "seed": 17,
+    "ms": 3,
+    "rests": 0,
+    "pairs": 4,
+    "range": 0
+  },
+  {
+    "people": 4,
+    "courts": 1,
+    "rounds": 5,
+    "seed": 103,
+    "ms": 3,
+    "rests": 0,
+    "pairs": 4,
+    "range": 0
+  },
+  {
+    "people": 4,
+    "courts": 1,
+    "rounds": 5,
+    "seed": 999,
+    "ms": 3,
+    "rests": 0,
+    "pairs": 4,
+    "range": 0
+  },
+  {
+    "people": 4,
+    "courts": 1,
+    "rounds": 10,
+    "seed": 17,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 14,
+    "range": 0
+  },
+  {
+    "people": 4,
+    "courts": 1,
+    "rounds": 10,
+    "seed": 103,
+    "ms": 6,
+    "rests": 0,
+    "pairs": 14,
+    "range": 0
+  },
+  {
+    "people": 4,
+    "courts": 1,
+    "rounds": 10,
+    "seed": 999,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 14,
+    "range": 0
+  },
+  {
+    "people": 4,
+    "courts": 1,
+    "rounds": 12,
+    "seed": 17,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 18,
+    "range": 0
+  },
+  {
+    "people": 4,
+    "courts": 1,
+    "rounds": 12,
+    "seed": 103,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 18,
+    "range": 0
+  },
+  {
+    "people": 4,
+    "courts": 1,
+    "rounds": 12,
+    "seed": 999,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 18,
+    "range": 0
+  },
+  {
+    "people": 4,
+    "courts": 1,
+    "rounds": 13,
+    "seed": 17,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 20,
+    "range": 0
+  },
+  {
+    "people": 4,
+    "courts": 1,
+    "rounds": 13,
+    "seed": 103,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 20,
+    "range": 0
+  },
+  {
+    "people": 4,
+    "courts": 1,
+    "rounds": 13,
+    "seed": 999,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 20,
+    "range": 0
+  },
+  {
+    "people": 4,
+    "courts": 1,
+    "rounds": 20,
+    "seed": 17,
+    "ms": 7,
+    "rests": 0,
+    "pairs": 34,
+    "range": 0
+  },
+  {
+    "people": 4,
+    "courts": 1,
+    "rounds": 20,
+    "seed": 103,
+    "ms": 7,
+    "rests": 0,
+    "pairs": 34,
+    "range": 0
+  },
+  {
+    "people": 4,
+    "courts": 1,
+    "rounds": 20,
+    "seed": 999,
+    "ms": 7,
+    "rests": 0,
+    "pairs": 34,
+    "range": 0
+  },
+  {
+    "people": 4,
+    "courts": 1,
+    "rounds": 30,
+    "seed": 17,
+    "ms": 11,
+    "rests": 0,
+    "pairs": 54,
+    "range": 0
+  },
+  {
+    "people": 4,
+    "courts": 1,
+    "rounds": 30,
+    "seed": 103,
+    "ms": 11,
+    "rests": 0,
+    "pairs": 54,
+    "range": 0
+  },
+  {
+    "people": 4,
+    "courts": 1,
+    "rounds": 30,
+    "seed": 999,
+    "ms": 11,
+    "rests": 0,
+    "pairs": 54,
+    "range": 0
+  },
+  {
+    "people": 5,
+    "courts": 1,
+    "rounds": 1,
+    "seed": 17,
+    "ms": 2,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 5,
+    "courts": 1,
+    "rounds": 1,
+    "seed": 103,
+    "ms": 0,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 5,
+    "courts": 1,
+    "rounds": 1,
+    "seed": 999,
+    "ms": 0,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 5,
+    "courts": 1,
+    "rounds": 5,
+    "seed": 17,
+    "ms": 3,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 5,
+    "courts": 1,
+    "rounds": 5,
+    "seed": 103,
+    "ms": 3,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 5,
+    "courts": 1,
+    "rounds": 5,
+    "seed": 999,
+    "ms": 3,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 5,
+    "courts": 1,
+    "rounds": 10,
+    "seed": 17,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 10,
+    "range": 0
+  },
+  {
+    "people": 5,
+    "courts": 1,
+    "rounds": 10,
+    "seed": 103,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 10,
+    "range": 0
+  },
+  {
+    "people": 5,
+    "courts": 1,
+    "rounds": 10,
+    "seed": 999,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 10,
+    "range": 0
+  },
+  {
+    "people": 5,
+    "courts": 1,
+    "rounds": 12,
+    "seed": 17,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 14,
+    "range": 1
+  },
+  {
+    "people": 5,
+    "courts": 1,
+    "rounds": 12,
+    "seed": 103,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 14,
+    "range": 1
+  },
+  {
+    "people": 5,
+    "courts": 1,
+    "rounds": 12,
+    "seed": 999,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 14,
+    "range": 1
+  },
+  {
+    "people": 5,
+    "courts": 1,
+    "rounds": 13,
+    "seed": 17,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 16,
+    "range": 1
+  },
+  {
+    "people": 5,
+    "courts": 1,
+    "rounds": 13,
+    "seed": 103,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 16,
+    "range": 1
+  },
+  {
+    "people": 5,
+    "courts": 1,
+    "rounds": 13,
+    "seed": 999,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 16,
+    "range": 1
+  },
+  {
+    "people": 5,
+    "courts": 1,
+    "rounds": 20,
+    "seed": 17,
+    "ms": 8,
+    "rests": 0,
+    "pairs": 30,
+    "range": 0
+  },
+  {
+    "people": 5,
+    "courts": 1,
+    "rounds": 20,
+    "seed": 103,
+    "ms": 8,
+    "rests": 0,
+    "pairs": 30,
+    "range": 0
+  },
+  {
+    "people": 5,
+    "courts": 1,
+    "rounds": 20,
+    "seed": 999,
+    "ms": 8,
+    "rests": 0,
+    "pairs": 30,
+    "range": 0
+  },
+  {
+    "people": 5,
+    "courts": 1,
+    "rounds": 30,
+    "seed": 17,
+    "ms": 12,
+    "rests": 0,
+    "pairs": 50,
+    "range": 0
+  },
+  {
+    "people": 5,
+    "courts": 1,
+    "rounds": 30,
+    "seed": 103,
+    "ms": 12,
+    "rests": 0,
+    "pairs": 50,
+    "range": 0
+  },
+  {
+    "people": 5,
+    "courts": 1,
+    "rounds": 30,
+    "seed": 999,
+    "ms": 12,
+    "rests": 0,
+    "pairs": 50,
+    "range": 0
+  },
+  {
+    "people": 6,
+    "courts": 1,
+    "rounds": 1,
+    "seed": 17,
+    "ms": 0,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 6,
+    "courts": 1,
+    "rounds": 1,
+    "seed": 103,
+    "ms": 0,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 6,
+    "courts": 1,
+    "rounds": 1,
+    "seed": 999,
+    "ms": 0,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 6,
+    "courts": 1,
+    "rounds": 5,
+    "seed": 17,
+    "ms": 2,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 6,
+    "courts": 1,
+    "rounds": 5,
+    "seed": 103,
+    "ms": 2,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 6,
+    "courts": 1,
+    "rounds": 5,
+    "seed": 999,
+    "ms": 2,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 6,
+    "courts": 1,
+    "rounds": 10,
+    "seed": 17,
+    "ms": 4,
+    "rests": 0,
+    "pairs": 5,
+    "range": 1
+  },
+  {
+    "people": 6,
+    "courts": 1,
+    "rounds": 10,
+    "seed": 103,
+    "ms": 4,
+    "rests": 0,
+    "pairs": 5,
+    "range": 1
+  },
+  {
+    "people": 6,
+    "courts": 1,
+    "rounds": 10,
+    "seed": 999,
+    "ms": 4,
+    "rests": 0,
+    "pairs": 5,
+    "range": 1
+  },
+  {
+    "people": 6,
+    "courts": 1,
+    "rounds": 12,
+    "seed": 17,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 9,
+    "range": 0
+  },
+  {
+    "people": 6,
+    "courts": 1,
+    "rounds": 12,
+    "seed": 103,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 9,
+    "range": 0
+  },
+  {
+    "people": 6,
+    "courts": 1,
+    "rounds": 12,
+    "seed": 999,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 9,
+    "range": 0
+  },
+  {
+    "people": 6,
+    "courts": 1,
+    "rounds": 13,
+    "seed": 17,
+    "ms": 6,
+    "rests": 0,
+    "pairs": 11,
+    "range": 1
+  },
+  {
+    "people": 6,
+    "courts": 1,
+    "rounds": 13,
+    "seed": 103,
+    "ms": 6,
+    "rests": 0,
+    "pairs": 11,
+    "range": 1
+  },
+  {
+    "people": 6,
+    "courts": 1,
+    "rounds": 13,
+    "seed": 999,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 11,
+    "range": 1
+  },
+  {
+    "people": 6,
+    "courts": 1,
+    "rounds": 20,
+    "seed": 17,
+    "ms": 8,
+    "rests": 0,
+    "pairs": 25,
+    "range": 1
+  },
+  {
+    "people": 6,
+    "courts": 1,
+    "rounds": 20,
+    "seed": 103,
+    "ms": 8,
+    "rests": 0,
+    "pairs": 25,
+    "range": 1
+  },
+  {
+    "people": 6,
+    "courts": 1,
+    "rounds": 20,
+    "seed": 999,
+    "ms": 8,
+    "rests": 0,
+    "pairs": 25,
+    "range": 1
+  },
+  {
+    "people": 6,
+    "courts": 1,
+    "rounds": 30,
+    "seed": 17,
+    "ms": 12,
+    "rests": 0,
+    "pairs": 45,
+    "range": 0
+  },
+  {
+    "people": 6,
+    "courts": 1,
+    "rounds": 30,
+    "seed": 103,
+    "ms": 12,
+    "rests": 0,
+    "pairs": 45,
+    "range": 0
+  },
+  {
+    "people": 6,
+    "courts": 1,
+    "rounds": 30,
+    "seed": 999,
+    "ms": 13,
+    "rests": 0,
+    "pairs": 45,
+    "range": 0
+  },
+  {
+    "people": 7,
+    "courts": 1,
+    "rounds": 1,
+    "seed": 17,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 7,
+    "courts": 1,
+    "rounds": 1,
+    "seed": 103,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 7,
+    "courts": 1,
+    "rounds": 1,
+    "seed": 999,
+    "ms": 0,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 7,
+    "courts": 1,
+    "rounds": 5,
+    "seed": 17,
+    "ms": 2,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 7,
+    "courts": 1,
+    "rounds": 5,
+    "seed": 103,
+    "ms": 2,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 7,
+    "courts": 1,
+    "rounds": 5,
+    "seed": 999,
+    "ms": 2,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 7,
+    "courts": 1,
+    "rounds": 10,
+    "seed": 17,
+    "ms": 13,
+    "rests": 0,
+    "pairs": 1,
+    "range": 1
+  },
+  {
+    "people": 7,
+    "courts": 1,
+    "rounds": 10,
+    "seed": 103,
+    "ms": 15,
+    "rests": 0,
+    "pairs": 1,
+    "range": 1
+  },
+  {
+    "people": 7,
+    "courts": 1,
+    "rounds": 10,
+    "seed": 999,
+    "ms": 10,
+    "rests": 0,
+    "pairs": 1,
+    "range": 1
+  },
+  {
+    "people": 7,
+    "courts": 1,
+    "rounds": 12,
+    "seed": 17,
+    "ms": 12,
+    "rests": 0,
+    "pairs": 4,
+    "range": 1
+  },
+  {
+    "people": 7,
+    "courts": 1,
+    "rounds": 12,
+    "seed": 103,
+    "ms": 14,
+    "rests": 0,
+    "pairs": 4,
+    "range": 1
+  },
+  {
+    "people": 7,
+    "courts": 1,
+    "rounds": 12,
+    "seed": 999,
+    "ms": 8,
+    "rests": 0,
+    "pairs": 3,
+    "range": 1
+  },
+  {
+    "people": 7,
+    "courts": 1,
+    "rounds": 13,
+    "seed": 17,
+    "ms": 6,
+    "rests": 0,
+    "pairs": 5,
+    "range": 1
+  },
+  {
+    "people": 7,
+    "courts": 1,
+    "rounds": 13,
+    "seed": 103,
+    "ms": 6,
+    "rests": 0,
+    "pairs": 5,
+    "range": 1
+  },
+  {
+    "people": 7,
+    "courts": 1,
+    "rounds": 13,
+    "seed": 999,
+    "ms": 6,
+    "rests": 0,
+    "pairs": 5,
+    "range": 1
+  },
+  {
+    "people": 7,
+    "courts": 1,
+    "rounds": 20,
+    "seed": 17,
+    "ms": 9,
+    "rests": 0,
+    "pairs": 19,
+    "range": 1
+  },
+  {
+    "people": 7,
+    "courts": 1,
+    "rounds": 20,
+    "seed": 103,
+    "ms": 9,
+    "rests": 0,
+    "pairs": 19,
+    "range": 1
+  },
+  {
+    "people": 7,
+    "courts": 1,
+    "rounds": 20,
+    "seed": 999,
+    "ms": 9,
+    "rests": 0,
+    "pairs": 19,
+    "range": 1
+  },
+  {
+    "people": 7,
+    "courts": 1,
+    "rounds": 30,
+    "seed": 17,
+    "ms": 12,
+    "rests": 0,
+    "pairs": 39,
+    "range": 1
+  },
+  {
+    "people": 7,
+    "courts": 1,
+    "rounds": 30,
+    "seed": 103,
+    "ms": 12,
+    "rests": 0,
+    "pairs": 39,
+    "range": 1
+  },
+  {
+    "people": 7,
+    "courts": 1,
+    "rounds": 30,
+    "seed": 999,
+    "ms": 14,
+    "rests": 0,
+    "pairs": 39,
+    "range": 1
+  },
+  {
+    "people": 8,
+    "courts": 1,
+    "rounds": 1,
+    "seed": 17,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 8,
+    "courts": 1,
+    "rounds": 1,
+    "seed": 103,
+    "ms": 0,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 8,
+    "courts": 1,
+    "rounds": 1,
+    "seed": 999,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 8,
+    "courts": 1,
+    "rounds": 5,
+    "seed": 17,
+    "ms": 2,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 8,
+    "courts": 1,
+    "rounds": 5,
+    "seed": 103,
+    "ms": 2,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 8,
+    "courts": 1,
+    "rounds": 5,
+    "seed": 999,
+    "ms": 2,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 8,
+    "courts": 1,
+    "rounds": 10,
+    "seed": 17,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 8,
+    "range": 0
+  },
+  {
+    "people": 8,
+    "courts": 1,
+    "rounds": 10,
+    "seed": 103,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 8,
+    "range": 0
+  },
+  {
+    "people": 8,
+    "courts": 1,
+    "rounds": 10,
+    "seed": 999,
+    "ms": 6,
+    "rests": 0,
+    "pairs": 8,
+    "range": 0
+  },
+  {
+    "people": 8,
+    "courts": 1,
+    "rounds": 12,
+    "seed": 17,
+    "ms": 6,
+    "rests": 0,
+    "pairs": 12,
+    "range": 0
+  },
+  {
+    "people": 8,
+    "courts": 1,
+    "rounds": 12,
+    "seed": 103,
+    "ms": 6,
+    "rests": 0,
+    "pairs": 12,
+    "range": 0
+  },
+  {
+    "people": 8,
+    "courts": 1,
+    "rounds": 12,
+    "seed": 999,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 12,
+    "range": 0
+  },
+  {
+    "people": 8,
+    "courts": 1,
+    "rounds": 13,
+    "seed": 17,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 14,
+    "range": 1
+  },
+  {
+    "people": 8,
+    "courts": 1,
+    "rounds": 13,
+    "seed": 103,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 14,
+    "range": 1
+  },
+  {
+    "people": 8,
+    "courts": 1,
+    "rounds": 13,
+    "seed": 999,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 14,
+    "range": 1
+  },
+  {
+    "people": 8,
+    "courts": 1,
+    "rounds": 20,
+    "seed": 17,
+    "ms": 8,
+    "rests": 0,
+    "pairs": 28,
+    "range": 0
+  },
+  {
+    "people": 8,
+    "courts": 1,
+    "rounds": 20,
+    "seed": 103,
+    "ms": 8,
+    "rests": 0,
+    "pairs": 28,
+    "range": 0
+  },
+  {
+    "people": 8,
+    "courts": 1,
+    "rounds": 20,
+    "seed": 999,
+    "ms": 8,
+    "rests": 0,
+    "pairs": 28,
+    "range": 0
+  },
+  {
+    "people": 8,
+    "courts": 1,
+    "rounds": 30,
+    "seed": 17,
+    "ms": 12,
+    "rests": 0,
+    "pairs": 48,
+    "range": 0
+  },
+  {
+    "people": 8,
+    "courts": 1,
+    "rounds": 30,
+    "seed": 103,
+    "ms": 12,
+    "rests": 0,
+    "pairs": 48,
+    "range": 0
+  },
+  {
+    "people": 8,
+    "courts": 1,
+    "rounds": 30,
+    "seed": 999,
+    "ms": 12,
+    "rests": 0,
+    "pairs": 48,
+    "range": 0
+  },
+  {
+    "people": 9,
+    "courts": 1,
+    "rounds": 1,
+    "seed": 17,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 9,
+    "courts": 1,
+    "rounds": 1,
+    "seed": 103,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 9,
+    "courts": 1,
+    "rounds": 1,
+    "seed": 999,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 9,
+    "courts": 1,
+    "rounds": 5,
+    "seed": 17,
+    "ms": 3,
+    "rests": 4,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 9,
+    "courts": 1,
+    "rounds": 5,
+    "seed": 103,
+    "ms": 2,
+    "rests": 4,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 9,
+    "courts": 1,
+    "rounds": 5,
+    "seed": 999,
+    "ms": 3,
+    "rests": 4,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 9,
+    "courts": 1,
+    "rounds": 10,
+    "seed": 17,
+    "ms": 5,
+    "rests": 9,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 9,
+    "courts": 1,
+    "rounds": 10,
+    "seed": 103,
+    "ms": 5,
+    "rests": 9,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 9,
+    "courts": 1,
+    "rounds": 10,
+    "seed": 999,
+    "ms": 5,
+    "rests": 9,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 9,
+    "courts": 1,
+    "rounds": 12,
+    "seed": 17,
+    "ms": 14,
+    "rests": 11,
+    "pairs": 1,
+    "range": 1
+  },
+  {
+    "people": 9,
+    "courts": 1,
+    "rounds": 12,
+    "seed": 103,
+    "ms": 13,
+    "rests": 11,
+    "pairs": 1,
+    "range": 1
+  },
+  {
+    "people": 9,
+    "courts": 1,
+    "rounds": 12,
+    "seed": 999,
+    "ms": 12,
+    "rests": 11,
+    "pairs": 1,
+    "range": 1
+  },
+  {
+    "people": 9,
+    "courts": 1,
+    "rounds": 13,
+    "seed": 17,
+    "ms": 13,
+    "rests": 12,
+    "pairs": 2,
+    "range": 1
+  },
+  {
+    "people": 9,
+    "courts": 1,
+    "rounds": 13,
+    "seed": 103,
+    "ms": 13,
+    "rests": 12,
+    "pairs": 2,
+    "range": 1
+  },
+  {
+    "people": 9,
+    "courts": 1,
+    "rounds": 13,
+    "seed": 999,
+    "ms": 12,
+    "rests": 12,
+    "pairs": 3,
+    "range": 1
+  },
+  {
+    "people": 9,
+    "courts": 1,
+    "rounds": 20,
+    "seed": 17,
+    "ms": 19,
+    "rests": 19,
+    "pairs": 11,
+    "range": 1
+  },
+  {
+    "people": 9,
+    "courts": 1,
+    "rounds": 20,
+    "seed": 103,
+    "ms": 19,
+    "rests": 19,
+    "pairs": 13,
+    "range": 1
+  },
+  {
+    "people": 9,
+    "courts": 1,
+    "rounds": 20,
+    "seed": 999,
+    "ms": 18,
+    "rests": 19,
+    "pairs": 13,
+    "range": 1
+  },
+  {
+    "people": 9,
+    "courts": 1,
+    "rounds": 30,
+    "seed": 17,
+    "ms": 32,
+    "rests": 29,
+    "pairs": 31,
+    "range": 1
+  },
+  {
+    "people": 9,
+    "courts": 1,
+    "rounds": 30,
+    "seed": 103,
+    "ms": 25,
+    "rests": 29,
+    "pairs": 30,
+    "range": 1
+  },
+  {
+    "people": 9,
+    "courts": 1,
+    "rounds": 30,
+    "seed": 999,
+    "ms": 29,
+    "rests": 29,
+    "pairs": 31,
+    "range": 1
+  },
+  {
+    "people": 10,
+    "courts": 2,
+    "rounds": 1,
+    "seed": 17,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 10,
+    "courts": 2,
+    "rounds": 1,
+    "seed": 103,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 10,
+    "courts": 2,
+    "rounds": 1,
+    "seed": 999,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 10,
+    "courts": 2,
+    "rounds": 5,
+    "seed": 17,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 10,
+    "courts": 2,
+    "rounds": 5,
+    "seed": 103,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 10,
+    "courts": 2,
+    "rounds": 5,
+    "seed": 999,
+    "ms": 6,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 10,
+    "courts": 2,
+    "rounds": 10,
+    "seed": 17,
+    "ms": 10,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 10,
+    "courts": 2,
+    "rounds": 10,
+    "seed": 103,
+    "ms": 10,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 10,
+    "courts": 2,
+    "rounds": 10,
+    "seed": 999,
+    "ms": 10,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 10,
+    "courts": 2,
+    "rounds": 12,
+    "seed": 17,
+    "ms": 12,
+    "rests": 0,
+    "pairs": 3,
+    "range": 1
+  },
+  {
+    "people": 10,
+    "courts": 2,
+    "rounds": 12,
+    "seed": 103,
+    "ms": 12,
+    "rests": 0,
+    "pairs": 3,
+    "range": 1
+  },
+  {
+    "people": 10,
+    "courts": 2,
+    "rounds": 12,
+    "seed": 999,
+    "ms": 14,
+    "rests": 0,
+    "pairs": 3,
+    "range": 1
+  },
+  {
+    "people": 10,
+    "courts": 2,
+    "rounds": 13,
+    "seed": 17,
+    "ms": 13,
+    "rests": 0,
+    "pairs": 7,
+    "range": 1
+  },
+  {
+    "people": 10,
+    "courts": 2,
+    "rounds": 13,
+    "seed": 103,
+    "ms": 13,
+    "rests": 0,
+    "pairs": 7,
+    "range": 1
+  },
+  {
+    "people": 10,
+    "courts": 2,
+    "rounds": 13,
+    "seed": 999,
+    "ms": 12,
+    "rests": 0,
+    "pairs": 7,
+    "range": 1
+  },
+  {
+    "people": 10,
+    "courts": 2,
+    "rounds": 20,
+    "seed": 17,
+    "ms": 19,
+    "rests": 0,
+    "pairs": 35,
+    "range": 0
+  },
+  {
+    "people": 10,
+    "courts": 2,
+    "rounds": 20,
+    "seed": 103,
+    "ms": 18,
+    "rests": 0,
+    "pairs": 35,
+    "range": 0
+  },
+  {
+    "people": 10,
+    "courts": 2,
+    "rounds": 20,
+    "seed": 999,
+    "ms": 18,
+    "rests": 0,
+    "pairs": 35,
+    "range": 0
+  },
+  {
+    "people": 10,
+    "courts": 2,
+    "rounds": 30,
+    "seed": 17,
+    "ms": 27,
+    "rests": 0,
+    "pairs": 75,
+    "range": 0
+  },
+  {
+    "people": 10,
+    "courts": 2,
+    "rounds": 30,
+    "seed": 103,
+    "ms": 27,
+    "rests": 0,
+    "pairs": 75,
+    "range": 0
+  },
+  {
+    "people": 10,
+    "courts": 2,
+    "rounds": 30,
+    "seed": 999,
+    "ms": 27,
+    "rests": 0,
+    "pairs": 75,
+    "range": 0
+  },
+  {
+    "people": 12,
+    "courts": 2,
+    "rounds": 1,
+    "seed": 17,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 12,
+    "courts": 2,
+    "rounds": 1,
+    "seed": 103,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 12,
+    "courts": 2,
+    "rounds": 1,
+    "seed": 999,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 12,
+    "courts": 2,
+    "rounds": 5,
+    "seed": 17,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 12,
+    "courts": 2,
+    "rounds": 5,
+    "seed": 103,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 12,
+    "courts": 2,
+    "rounds": 5,
+    "seed": 999,
+    "ms": 5,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 12,
+    "courts": 2,
+    "rounds": 10,
+    "seed": 17,
+    "ms": 9,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 12,
+    "courts": 2,
+    "rounds": 10,
+    "seed": 103,
+    "ms": 9,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 12,
+    "courts": 2,
+    "rounds": 10,
+    "seed": 999,
+    "ms": 10,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 12,
+    "courts": 2,
+    "rounds": 12,
+    "seed": 17,
+    "ms": 11,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 12,
+    "courts": 2,
+    "rounds": 12,
+    "seed": 103,
+    "ms": 11,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 12,
+    "courts": 2,
+    "rounds": 12,
+    "seed": 999,
+    "ms": 11,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 12,
+    "courts": 2,
+    "rounds": 13,
+    "seed": 17,
+    "ms": 12,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 12,
+    "courts": 2,
+    "rounds": 13,
+    "seed": 103,
+    "ms": 12,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 12,
+    "courts": 2,
+    "rounds": 13,
+    "seed": 999,
+    "ms": 13,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 12,
+    "courts": 2,
+    "rounds": 20,
+    "seed": 17,
+    "ms": 19,
+    "rests": 0,
+    "pairs": 14,
+    "range": 1
+  },
+  {
+    "people": 12,
+    "courts": 2,
+    "rounds": 20,
+    "seed": 103,
+    "ms": 18,
+    "rests": 0,
+    "pairs": 14,
+    "range": 1
+  },
+  {
+    "people": 12,
+    "courts": 2,
+    "rounds": 20,
+    "seed": 999,
+    "ms": 19,
+    "rests": 0,
+    "pairs": 14,
+    "range": 1
+  },
+  {
+    "people": 12,
+    "courts": 2,
+    "rounds": 30,
+    "seed": 17,
+    "ms": 27,
+    "rests": 0,
+    "pairs": 54,
+    "range": 0
+  },
+  {
+    "people": 12,
+    "courts": 2,
+    "rounds": 30,
+    "seed": 103,
+    "ms": 27,
+    "rests": 0,
+    "pairs": 54,
+    "range": 0
+  },
+  {
+    "people": 12,
+    "courts": 2,
+    "rounds": 30,
+    "seed": 999,
+    "ms": 29,
+    "rests": 0,
+    "pairs": 54,
+    "range": 0
+  },
+  {
+    "people": 16,
+    "courts": 2,
+    "rounds": 1,
+    "seed": 17,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 16,
+    "courts": 2,
+    "rounds": 1,
+    "seed": 103,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 16,
+    "courts": 2,
+    "rounds": 1,
+    "seed": 999,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 16,
+    "courts": 2,
+    "rounds": 5,
+    "seed": 17,
+    "ms": 4,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 16,
+    "courts": 2,
+    "rounds": 5,
+    "seed": 103,
+    "ms": 4,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 16,
+    "courts": 2,
+    "rounds": 5,
+    "seed": 999,
+    "ms": 4,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 16,
+    "courts": 2,
+    "rounds": 10,
+    "seed": 17,
+    "ms": 8,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 16,
+    "courts": 2,
+    "rounds": 10,
+    "seed": 103,
+    "ms": 8,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 16,
+    "courts": 2,
+    "rounds": 10,
+    "seed": 999,
+    "ms": 9,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 16,
+    "courts": 2,
+    "rounds": 12,
+    "seed": 17,
+    "ms": 10,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 16,
+    "courts": 2,
+    "rounds": 12,
+    "seed": 103,
+    "ms": 12,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 16,
+    "courts": 2,
+    "rounds": 12,
+    "seed": 999,
+    "ms": 14,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 16,
+    "courts": 2,
+    "rounds": 13,
+    "seed": 17,
+    "ms": 15,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 16,
+    "courts": 2,
+    "rounds": 13,
+    "seed": 103,
+    "ms": 11,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 16,
+    "courts": 2,
+    "rounds": 13,
+    "seed": 999,
+    "ms": 10,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 16,
+    "courts": 2,
+    "rounds": 20,
+    "seed": 17,
+    "ms": 15,
+    "rests": 0,
+    "pairs": 24,
+    "range": 0
+  },
+  {
+    "people": 16,
+    "courts": 2,
+    "rounds": 20,
+    "seed": 103,
+    "ms": 15,
+    "rests": 0,
+    "pairs": 24,
+    "range": 0
+  },
+  {
+    "people": 16,
+    "courts": 2,
+    "rounds": 20,
+    "seed": 999,
+    "ms": 15,
+    "rests": 0,
+    "pairs": 24,
+    "range": 0
+  },
+  {
+    "people": 16,
+    "courts": 2,
+    "rounds": 30,
+    "seed": 17,
+    "ms": 22,
+    "rests": 0,
+    "pairs": 64,
+    "range": 0
+  },
+  {
+    "people": 16,
+    "courts": 2,
+    "rounds": 30,
+    "seed": 103,
+    "ms": 22,
+    "rests": 0,
+    "pairs": 64,
+    "range": 0
+  },
+  {
+    "people": 16,
+    "courts": 2,
+    "rounds": 30,
+    "seed": 999,
+    "ms": 22,
+    "rests": 0,
+    "pairs": 64,
+    "range": 0
+  },
+  {
+    "people": 17,
+    "courts": 2,
+    "rounds": 1,
+    "seed": 17,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 17,
+    "courts": 2,
+    "rounds": 1,
+    "seed": 103,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 17,
+    "courts": 2,
+    "rounds": 1,
+    "seed": 999,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 17,
+    "courts": 2,
+    "rounds": 5,
+    "seed": 17,
+    "ms": 5,
+    "rests": 4,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 17,
+    "courts": 2,
+    "rounds": 5,
+    "seed": 103,
+    "ms": 5,
+    "rests": 4,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 17,
+    "courts": 2,
+    "rounds": 5,
+    "seed": 999,
+    "ms": 5,
+    "rests": 4,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 17,
+    "courts": 2,
+    "rounds": 10,
+    "seed": 17,
+    "ms": 9,
+    "rests": 9,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 17,
+    "courts": 2,
+    "rounds": 10,
+    "seed": 103,
+    "ms": 9,
+    "rests": 9,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 17,
+    "courts": 2,
+    "rounds": 10,
+    "seed": 999,
+    "ms": 9,
+    "rests": 9,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 17,
+    "courts": 2,
+    "rounds": 12,
+    "seed": 17,
+    "ms": 11,
+    "rests": 11,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 17,
+    "courts": 2,
+    "rounds": 12,
+    "seed": 103,
+    "ms": 11,
+    "rests": 11,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 17,
+    "courts": 2,
+    "rounds": 12,
+    "seed": 999,
+    "ms": 11,
+    "rests": 11,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 17,
+    "courts": 2,
+    "rounds": 13,
+    "seed": 17,
+    "ms": 12,
+    "rests": 12,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 17,
+    "courts": 2,
+    "rounds": 13,
+    "seed": 103,
+    "ms": 13,
+    "rests": 12,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 17,
+    "courts": 2,
+    "rounds": 13,
+    "seed": 999,
+    "ms": 13,
+    "rests": 12,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 17,
+    "courts": 2,
+    "rounds": 20,
+    "seed": 17,
+    "ms": 19,
+    "rests": 19,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 17,
+    "courts": 2,
+    "rounds": 20,
+    "seed": 103,
+    "ms": 39,
+    "rests": 19,
+    "pairs": 1,
+    "range": 1
+  },
+  {
+    "people": 17,
+    "courts": 2,
+    "rounds": 20,
+    "seed": 999,
+    "ms": 19,
+    "rests": 19,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 17,
+    "courts": 2,
+    "rounds": 30,
+    "seed": 17,
+    "ms": 60,
+    "rests": 29,
+    "pairs": 14,
+    "range": 1
+  },
+  {
+    "people": 17,
+    "courts": 2,
+    "rounds": 30,
+    "seed": 103,
+    "ms": 58,
+    "rests": 29,
+    "pairs": 15,
+    "range": 1
+  },
+  {
+    "people": 17,
+    "courts": 2,
+    "rounds": 30,
+    "seed": 999,
+    "ms": 61,
+    "rests": 29,
+    "pairs": 15,
+    "range": 1
+  },
+  {
+    "people": 20,
+    "courts": 3,
+    "rounds": 1,
+    "seed": 17,
+    "ms": 2,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 20,
+    "courts": 3,
+    "rounds": 1,
+    "seed": 103,
+    "ms": 2,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 20,
+    "courts": 3,
+    "rounds": 1,
+    "seed": 999,
+    "ms": 2,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 20,
+    "courts": 3,
+    "rounds": 5,
+    "seed": 17,
+    "ms": 8,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 20,
+    "courts": 3,
+    "rounds": 5,
+    "seed": 103,
+    "ms": 8,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 20,
+    "courts": 3,
+    "rounds": 5,
+    "seed": 999,
+    "ms": 8,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 20,
+    "courts": 3,
+    "rounds": 10,
+    "seed": 17,
+    "ms": 18,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 20,
+    "courts": 3,
+    "rounds": 10,
+    "seed": 103,
+    "ms": 16,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 20,
+    "courts": 3,
+    "rounds": 10,
+    "seed": 999,
+    "ms": 17,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 20,
+    "courts": 3,
+    "rounds": 12,
+    "seed": 17,
+    "ms": 19,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 20,
+    "courts": 3,
+    "rounds": 12,
+    "seed": 103,
+    "ms": 19,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 20,
+    "courts": 3,
+    "rounds": 12,
+    "seed": 999,
+    "ms": 21,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 20,
+    "courts": 3,
+    "rounds": 13,
+    "seed": 17,
+    "ms": 21,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 20,
+    "courts": 3,
+    "rounds": 13,
+    "seed": 103,
+    "ms": 20,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 20,
+    "courts": 3,
+    "rounds": 13,
+    "seed": 999,
+    "ms": 20,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 20,
+    "courts": 3,
+    "rounds": 20,
+    "seed": 17,
+    "ms": 31,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 20,
+    "courts": 3,
+    "rounds": 20,
+    "seed": 103,
+    "ms": 32,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 20,
+    "courts": 3,
+    "rounds": 20,
+    "seed": 999,
+    "ms": 31,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 20,
+    "courts": 3,
+    "rounds": 30,
+    "seed": 17,
+    "ms": 93,
+    "rests": 0,
+    "pairs": 8,
+    "range": 0
+  },
+  {
+    "people": 20,
+    "courts": 3,
+    "rounds": 30,
+    "seed": 103,
+    "ms": 94,
+    "rests": 0,
+    "pairs": 9,
+    "range": 0
+  },
+  {
+    "people": 20,
+    "courts": 3,
+    "rounds": 30,
+    "seed": 999,
+    "ms": 88,
+    "rests": 0,
+    "pairs": 9,
+    "range": 0
+  },
+  {
+    "people": 24,
+    "courts": 3,
+    "rounds": 1,
+    "seed": 17,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 24,
+    "courts": 3,
+    "rounds": 1,
+    "seed": 103,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 24,
+    "courts": 3,
+    "rounds": 1,
+    "seed": 999,
+    "ms": 1,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 24,
+    "courts": 3,
+    "rounds": 5,
+    "seed": 17,
+    "ms": 6,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 24,
+    "courts": 3,
+    "rounds": 5,
+    "seed": 103,
+    "ms": 6,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 24,
+    "courts": 3,
+    "rounds": 5,
+    "seed": 999,
+    "ms": 6,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 24,
+    "courts": 3,
+    "rounds": 10,
+    "seed": 17,
+    "ms": 13,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 24,
+    "courts": 3,
+    "rounds": 10,
+    "seed": 103,
+    "ms": 12,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 24,
+    "courts": 3,
+    "rounds": 10,
+    "seed": 999,
+    "ms": 13,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 24,
+    "courts": 3,
+    "rounds": 12,
+    "seed": 17,
+    "ms": 15,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 24,
+    "courts": 3,
+    "rounds": 12,
+    "seed": 103,
+    "ms": 15,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 24,
+    "courts": 3,
+    "rounds": 12,
+    "seed": 999,
+    "ms": 15,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 24,
+    "courts": 3,
+    "rounds": 13,
+    "seed": 17,
+    "ms": 15,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 24,
+    "courts": 3,
+    "rounds": 13,
+    "seed": 103,
+    "ms": 15,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 24,
+    "courts": 3,
+    "rounds": 13,
+    "seed": 999,
+    "ms": 15,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 24,
+    "courts": 3,
+    "rounds": 20,
+    "seed": 17,
+    "ms": 23,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 24,
+    "courts": 3,
+    "rounds": 20,
+    "seed": 103,
+    "ms": 23,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 24,
+    "courts": 3,
+    "rounds": 20,
+    "seed": 999,
+    "ms": 23,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 24,
+    "courts": 3,
+    "rounds": 30,
+    "seed": 17,
+    "ms": 33,
+    "rests": 0,
+    "pairs": 48,
+    "range": 0
+  },
+  {
+    "people": 24,
+    "courts": 3,
+    "rounds": 30,
+    "seed": 103,
+    "ms": 34,
+    "rests": 0,
+    "pairs": 48,
+    "range": 0
+  },
+  {
+    "people": 24,
+    "courts": 3,
+    "rounds": 30,
+    "seed": 999,
+    "ms": 34,
+    "rests": 0,
+    "pairs": 48,
+    "range": 0
+  },
+  {
+    "people": 32,
+    "courts": 4,
+    "rounds": 1,
+    "seed": 17,
+    "ms": 2,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 32,
+    "courts": 4,
+    "rounds": 1,
+    "seed": 103,
+    "ms": 2,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 32,
+    "courts": 4,
+    "rounds": 1,
+    "seed": 999,
+    "ms": 2,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 32,
+    "courts": 4,
+    "rounds": 5,
+    "seed": 17,
+    "ms": 8,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 32,
+    "courts": 4,
+    "rounds": 5,
+    "seed": 103,
+    "ms": 8,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 32,
+    "courts": 4,
+    "rounds": 5,
+    "seed": 999,
+    "ms": 8,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 32,
+    "courts": 4,
+    "rounds": 10,
+    "seed": 17,
+    "ms": 17,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 32,
+    "courts": 4,
+    "rounds": 10,
+    "seed": 103,
+    "ms": 16,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 32,
+    "courts": 4,
+    "rounds": 10,
+    "seed": 999,
+    "ms": 16,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 32,
+    "courts": 4,
+    "rounds": 12,
+    "seed": 17,
+    "ms": 18,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 32,
+    "courts": 4,
+    "rounds": 12,
+    "seed": 103,
+    "ms": 19,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 32,
+    "courts": 4,
+    "rounds": 12,
+    "seed": 999,
+    "ms": 20,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 32,
+    "courts": 4,
+    "rounds": 13,
+    "seed": 17,
+    "ms": 21,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 32,
+    "courts": 4,
+    "rounds": 13,
+    "seed": 103,
+    "ms": 20,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 32,
+    "courts": 4,
+    "rounds": 13,
+    "seed": 999,
+    "ms": 20,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 32,
+    "courts": 4,
+    "rounds": 20,
+    "seed": 17,
+    "ms": 31,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 32,
+    "courts": 4,
+    "rounds": 20,
+    "seed": 103,
+    "ms": 31,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 32,
+    "courts": 4,
+    "rounds": 20,
+    "seed": 999,
+    "ms": 31,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 32,
+    "courts": 4,
+    "rounds": 30,
+    "seed": 17,
+    "ms": 45,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 32,
+    "courts": 4,
+    "rounds": 30,
+    "seed": 103,
+    "ms": 45,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 32,
+    "courts": 4,
+    "rounds": 30,
+    "seed": 999,
+    "ms": 45,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 40,
+    "courts": 5,
+    "rounds": 1,
+    "seed": 17,
+    "ms": 2,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 40,
+    "courts": 5,
+    "rounds": 1,
+    "seed": 103,
+    "ms": 2,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 40,
+    "courts": 5,
+    "rounds": 1,
+    "seed": 999,
+    "ms": 2,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 40,
+    "courts": 5,
+    "rounds": 5,
+    "seed": 17,
+    "ms": 10,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 40,
+    "courts": 5,
+    "rounds": 5,
+    "seed": 103,
+    "ms": 10,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 40,
+    "courts": 5,
+    "rounds": 5,
+    "seed": 999,
+    "ms": 10,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 40,
+    "courts": 5,
+    "rounds": 10,
+    "seed": 17,
+    "ms": 20,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 40,
+    "courts": 5,
+    "rounds": 10,
+    "seed": 103,
+    "ms": 21,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 40,
+    "courts": 5,
+    "rounds": 10,
+    "seed": 999,
+    "ms": 21,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 40,
+    "courts": 5,
+    "rounds": 12,
+    "seed": 17,
+    "ms": 24,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 40,
+    "courts": 5,
+    "rounds": 12,
+    "seed": 103,
+    "ms": 25,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 40,
+    "courts": 5,
+    "rounds": 12,
+    "seed": 999,
+    "ms": 24,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 40,
+    "courts": 5,
+    "rounds": 13,
+    "seed": 17,
+    "ms": 28,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 40,
+    "courts": 5,
+    "rounds": 13,
+    "seed": 103,
+    "ms": 33,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 40,
+    "courts": 5,
+    "rounds": 13,
+    "seed": 999,
+    "ms": 27,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 40,
+    "courts": 5,
+    "rounds": 20,
+    "seed": 17,
+    "ms": 40,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 40,
+    "courts": 5,
+    "rounds": 20,
+    "seed": 103,
+    "ms": 39,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 40,
+    "courts": 5,
+    "rounds": 20,
+    "seed": 999,
+    "ms": 39,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 40,
+    "courts": 5,
+    "rounds": 30,
+    "seed": 17,
+    "ms": 58,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 40,
+    "courts": 5,
+    "rounds": 30,
+    "seed": 103,
+    "ms": 57,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 40,
+    "courts": 5,
+    "rounds": 30,
+    "seed": 999,
+    "ms": 57,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 64,
+    "courts": 8,
+    "rounds": 1,
+    "seed": 17,
+    "ms": 4,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 64,
+    "courts": 8,
+    "rounds": 1,
+    "seed": 103,
+    "ms": 4,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 64,
+    "courts": 8,
+    "rounds": 1,
+    "seed": 999,
+    "ms": 4,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 64,
+    "courts": 8,
+    "rounds": 5,
+    "seed": 17,
+    "ms": 16,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 64,
+    "courts": 8,
+    "rounds": 5,
+    "seed": 103,
+    "ms": 16,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 64,
+    "courts": 8,
+    "rounds": 5,
+    "seed": 999,
+    "ms": 16,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 64,
+    "courts": 8,
+    "rounds": 10,
+    "seed": 17,
+    "ms": 32,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 64,
+    "courts": 8,
+    "rounds": 10,
+    "seed": 103,
+    "ms": 32,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 64,
+    "courts": 8,
+    "rounds": 10,
+    "seed": 999,
+    "ms": 34,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 64,
+    "courts": 8,
+    "rounds": 12,
+    "seed": 17,
+    "ms": 40,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 64,
+    "courts": 8,
+    "rounds": 12,
+    "seed": 103,
+    "ms": 39,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 64,
+    "courts": 8,
+    "rounds": 12,
+    "seed": 999,
+    "ms": 39,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 64,
+    "courts": 8,
+    "rounds": 13,
+    "seed": 17,
+    "ms": 41,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 64,
+    "courts": 8,
+    "rounds": 13,
+    "seed": 103,
+    "ms": 43,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 64,
+    "courts": 8,
+    "rounds": 13,
+    "seed": 999,
+    "ms": 41,
+    "rests": 0,
+    "pairs": 0,
+    "range": 1
+  },
+  {
+    "people": 64,
+    "courts": 8,
+    "rounds": 20,
+    "seed": 17,
+    "ms": 62,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 64,
+    "courts": 8,
+    "rounds": 20,
+    "seed": 103,
+    "ms": 66,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 64,
+    "courts": 8,
+    "rounds": 20,
+    "seed": 999,
+    "ms": 67,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 64,
+    "courts": 8,
+    "rounds": 30,
+    "seed": 17,
+    "ms": 101,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 64,
+    "courts": 8,
+    "rounds": 30,
+    "seed": 103,
+    "ms": 99,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  },
+  {
+    "people": 64,
+    "courts": 8,
+    "rounds": 30,
+    "seed": 999,
+    "ms": 104,
+    "rests": 0,
+    "pairs": 0,
+    "range": 0
+  }
+]
