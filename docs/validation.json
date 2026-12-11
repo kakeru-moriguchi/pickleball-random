@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "sourceCommit": "99fe37c05ca4f8a96cf69da01031802b72b0e1e3",
   "originalRepositoryUnchanged": true,
   "unitTests": 136,
   "unitFailures": 0,
   "matrixGenerationCases": 315,
-  "browserTests": 51,
+  "browserTests": 73,
   "browserFailures": 0,
   "widths": [
     320,
@@ -35,9 +35,9 @@
   "motionTests": 2,
   "publicUrl": "https://pickleball-random.vercel.app/",
   "tapSwapTests": 5,
-  "storageRegressionTests": 8,
+  "storageRegressionTests": 12,
   "storageWarningLayoutWidth": 320,
-  "storageConcurrency": "Web Locks with raw-data comparison; pause and explicit reload on conflict",
+  "storageConcurrency": "Web Locks, raw-data comparison and IndexedDB revision/digest fence; pause and explicit reload on conflict",
   "unsupportedWebLocks": "autosave disabled with warning; in-memory editing and JSON export available",
   "sharingUnitTests": 9,
   "sharingBrowserTests": 19,
@@ -45,5 +45,10 @@
   "sharingFormat": "versioned compact JSON + gzip + base64url in URL fragment",
   "sharingLimits": { "urlCharacters": 24000, "decompressedBytes": 160000 },
   "nativeShareOnPhoneTested": false,
-  "messagingAppsTested": false
+  "messagingAppsTested": false,
+  "currentMatchPreviewTests": 18,
+  "currentMatchPreviewViews": ["local", "shared"],
+  "currentMatchPreviewBehavior": "Previous, next, round selection and completion update the preview; full schedule stays intact",
+  "concurrentSaveRepeatedPasses": 30,
+  "indexedDBContains": "revision token and SHA-256 digests only; no session data"
 }

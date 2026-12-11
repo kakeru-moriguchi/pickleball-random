@@ -74,8 +74,18 @@ test("2タブの同時保存を直列化し、競合した側には通知する"
   await seed(page); const second = await context.newPage(); await second.goto("/");
   await page.getByRole("button", { name: "HISTORY 保存履歴", exact: true }).click();
   await second.getByRole("button", { name: "HISTORY 保存履歴", exact: true }).click();
-  await Promise.all([page.getByRole("button", { name: "現在の表を履歴に保存", exact: true }).click(), second.getByRole("button", { name: "現在の表を履歴に保存", exact: true }).click()]);
-  await expect.poll(async () => await page.locator(".messages [role=alert]").count() + await second.locator(".messages [role=alert]").count()).toBe(1);
+  const firstSave = page.getByRole("button", { name: "現在の表を履歴に保存", exact: true });
+  const secondSave = second.getByRole("button", { name: "現在の表を履歴に保存", exact: true });
+  await expect(firstSave).toBeEnabled(); await expect(secondSave).toBeEnabled();
+  // Dispatch on each document so simultaneous mouse input cannot compete for
+  // the browser's foreground tab. Both real React save handlers still run.
+  await Promise.all([firstSave.dispatchEvent("click"), secondSave.dispatchEvent("click")]);
+  try {
+    await expect.poll(async () => await page.locator(".messages [role=alert]").count() + await second.locator(".messages [role=alert]").count()).toBe(1);
+  } catch (cause) {
+    const diagnostics = await Promise.all([page, second].map(async tab => ({ messages: await tab.locator(".messages").innerText(), rows: await tab.locator(".history-row").count(), saved: await tab.evaluate(key => localStorage.getItem(key), STORAGE_KEY) })));
+    throw new Error(`${(cause as Error).message}\nStorage diagnostics: ${JSON.stringify(diagnostics)}`);
+  }
   expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).history.length, STORAGE_KEY)).toBe(1);
 });
 
@@ -116,4 +126,45 @@ test("排他保存が非対応なら既存データを上書きせず画面で�
   await seed(page); await expect(page.locator(".messages [role=alert]")).toContainText("自動保存を停止");
   await schedule(page); await page.getByRole("button", { name: "次へ", exact: true }).click();
   await expect(page.locator(".current-round strong")).toHaveText("02"); expect((await saved(page)).current).toBe(0);
+});
+
+test("別タブのlocalStorage読み取りが古いままでも保存世代で上書きを拒否する", async ({ page }) => {
+  await seed(page); const second = await page.context().newPage();
+  const raw = JSON.stringify({ version: 1, current: original, history: [] });
+  await second.addInitScript(({ key, raw }) => {
+    window.addEventListener("storage", event => event.stopImmediatePropagation(), true);
+    const get = Storage.prototype.getItem;
+    Storage.prototype.getItem = function (name) { return name === key ? raw : get.call(this, name); };
+  }, { key: STORAGE_KEY, raw });
+  await second.goto("/"); await schedule(page); await schedule(second); await complete(page);
+  await second.getByRole("button", { name: "次へ", exact: true }).click();
+  await expect(second.locator(".messages [role=alert]")).toContainText("別のタブ"); expect((await saved(page)).completed).toBe(1);
+});
+
+test("保存世代の領域が使えなくても既存表を読み、警告して保存を停止する", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(window, "indexedDB", { value: undefined }));
+  await seed(page); await expect(page.locator(".messages [role=alert]")).toContainText("競合確認を利用できない");
+  await expect(page.getByRole("textbox", { name: "参加人数 / PLAYERS", exact: true })).toHaveValue("4");
+  await schedule(page); await page.getByRole("button", { name: "次へ", exact: true }).click();
+  await expect(page.locator(".current-round strong")).toHaveText("02"); expect((await saved(page)).current).toBe(0);
+});
+
+test("表の保存後に世代確定が中断しても再読み込みで保存済みの表を復旧する", async ({ page }) => {
+  await page.addInitScript(() => {
+    const put = IDBObjectStore.prototype.put; let writes = 0;
+    IDBObjectStore.prototype.put = function (...args: Parameters<IDBObjectStore["put"]>) { if (++writes === 3) throw new Error("commit interrupted"); return put.apply(this, args); };
+  });
+  await seed(page); await schedule(page); await page.getByRole("button", { name: "次へ", exact: true }).click();
+  await expect(page.locator(".messages [role=alert]")).toBeVisible(); expect((await saved(page)).current).toBe(1);
+  await page.reload(); await schedule(page); await expect(page.locator(".messages [role=alert]")).toHaveCount(0);
+  await expect(page.locator(".current-round strong")).toHaveText("02"); expect((await saved(page)).rounds).toEqual(original.rounds);
+});
+
+test("保存本体と世代情報が一致しなくても確認後の全リセットで復旧できる", async ({ page }) => {
+  await seed(page);
+  await page.evaluate(key => localStorage.setItem(key, "{broken"), STORAGE_KEY);
+  await page.reload(); await expect(page.locator(".messages [role=alert]")).toBeVisible();
+  await page.getByRole("button", { name: "保存データをリセット", exact: true }).click(); await page.getByRole("button", { name: "確認して実行", exact: true }).click();
+  await expect(page.locator(".messages [role=alert]")).toHaveCount(0); expect((await saved(page)).players.length).toBe(12);
+  await page.reload(); await expect(page.locator(".messages [role=alert]")).toHaveCount(0);
 });

@@ -115,6 +115,10 @@ form > fieldset > .actions { margin-top: 2rem; }
 .round-buttons .hint { margin: 0; }
 .jump { width: 150px; }
 .schedule-list { display: grid; gap: 2rem; }
+.current-match-preview { border: 1px solid var(--ink); border-top: 3px solid var(--ink); min-width: 0; margin-bottom: 1.5rem; }
+.current-match-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: 1rem; border-bottom: 1px solid var(--line); background: var(--wash); }
+.current-match-heading h3 { font-size: 1rem; letter-spacing: .08em; white-space: nowrap; }
+.current-match-heading > span { color: var(--muted); font-size: .8125rem; }
 .round-card { border: 1px solid var(--line); scroll-margin-block: 1rem; min-width: 0; }
 .round-card.is-current { border-color: var(--ink); position: relative; }
 .round-card.is-current::before { content: ""; position: absolute; height: 3px; left: -1px; right: -1px; top: -2px; background: var(--spectrum); }

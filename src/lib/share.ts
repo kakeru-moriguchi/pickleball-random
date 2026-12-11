@@ -1,5 +1,6 @@
 import type { Session } from "./model";
-import { parseSession, readData, STORAGE_KEY, writeData } from "./storage";
+import { parseSession, readData, STORAGE_KEY } from "./storage";
+import { readFencedSnapshot, writeFencedData } from "./storageFence";
 
 export const MAX_SHARE_LENGTH = 24000;
 export const MAX_SHARE_BYTES = 160000;
@@ -82,9 +83,10 @@ export async function readShareHash(hash: string): Promise<Session> {
 export async function saveSharedCopy(session: Session): Promise<void> {
   parseSession(session);
   if (!navigator.locks) throw new Error("このブラウザでは安全に保存できません。最新のブラウザで自分用にコピーしてください。");
-  await navigator.locks.request(`${STORAGE_KEY}:write`, () => {
-    const data = readData(localStorage), savedAt = new Date().toISOString();
+  await navigator.locks.request(`${STORAGE_KEY}:write`, async () => {
+    const base = await readFencedSnapshot(localStorage);
+    const data = readData({ getItem: () => base.raw }), savedAt = new Date().toISOString();
     const history = data.current ? [{ ...data.current, id: crypto.randomUUID(), savedAt }, ...data.history].slice(0, 20) : data.history;
-    writeData(localStorage, { ...data, current: { ...structuredClone(session), id: crypto.randomUUID(), savedAt }, history });
+    await writeFencedData(localStorage, { ...data, current: { ...structuredClone(session), id: crypto.randomUUID(), savedAt }, history }, base);
   });
 }

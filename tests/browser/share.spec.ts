@@ -120,7 +120,7 @@ test("128人16面30Rの共有を表示・印刷でき、端末に保存しない
   const ps = makePlayers(128), settings = { courts: 16, rounds: 30 };
   const table: Session = { ...fixture, settings, players: ps, rounds: generate({ players: ps, settings, seed: 2, maxAttempts: 1 }).rounds };
   await page.goto("/" + new URL(await createShareUrl(table, "http://127.0.0.1:3100/")).hash);
-  await expect(page.locator(".round-card")).toHaveCount(30); await expect(page.locator(".court")).toHaveCount(480); expect(await read(page)).toBe(null);
+  await expect(page.locator(".round-card")).toHaveCount(30); await expect(page.locator(".schedule-list .court")).toHaveCount(480); expect(await read(page)).toBe(null);
   await page.emulateMedia({ media: "print" }); await expect(page.locator(".screen-view")).toBeHidden(); await expect(page.locator(".print-round")).toHaveCount(30);
   await expect(page.locator(".print-view")).toBeVisible(); await expect(page.locator(".print-match")).toHaveCount(480);
 });
